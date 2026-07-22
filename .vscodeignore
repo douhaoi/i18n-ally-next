@@ -25,6 +25,7 @@ stats.json
 .eslintrc.js
 .eslintignore
 package-lock.json
+pnpm-lock.yaml
 tsconfig.json
 tslint.json
 webpack.config.js
@@ -91,4 +92,3 @@ jest.config.js
 # vue
 !node_modules/vue/dist
 !node_modules/vue/dist/vue.min.js
-
