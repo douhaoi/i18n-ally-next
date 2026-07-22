@@ -7,6 +7,7 @@ import { Config } from '../Config'
 import { FulfillAllMissingKeys } from '../../commands/manipulations'
 import { LocaleTree, LocaleNode, FlattenLocaleTree } from '../Nodes'
 import { Loader } from './Loader'
+import { normalizeLoaders } from './normalizeLoaders'
 import { Log } from '~/utils'
 
 export class ComposedLoader extends Loader {
@@ -29,10 +30,10 @@ export class ComposedLoader extends Loader {
     return this._loaders
   }
 
-  set loaders(value: Loader[]) {
+  set loaders(value: Array<Loader | null | undefined>) {
     this._watchers.forEach(d => d.dispose())
-    this._loaders = value
-    this._watchers = this.loaders.filter(i => i).map(loader =>
+    this._loaders = normalizeLoaders(value)
+    this._watchers = this._loaders.map(loader =>
       loader.onDidChange((e) => {
         this._isFlattenLocaleTreeDirty = true
         this._onDidChange.fire(`${e}+${this.name}`)

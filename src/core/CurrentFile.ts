@@ -86,7 +86,7 @@ export class CurrentFile {
   }
 
   static updateLoaders() {
-    const loaders: Loader[] = [Global.loader]
+    const loaders: Array<Loader | undefined> = [Global.loader]
 
     if (this.VueSfc && this._vue_sfc_loader)
       loaders.push(this._vue_sfc_loader)
